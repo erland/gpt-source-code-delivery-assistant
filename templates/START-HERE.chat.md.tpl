@@ -1,6 +1,6 @@
 # Source Code Delivery Assistant — Portable Chat Package
 
-Detta paket innehåller samma aktiva instruktion och generiska workflow-Knowledge som Custom GPT-versionen.
+Detta paket innehåller den kanoniska instruktionen och generiska workflow-Knowledge. Version: {{VERSION}}.
 
 ## Startinstruktion
 

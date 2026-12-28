@@ -1,0 +1,449 @@
+{
+  "source_tree_sha": "bc5148d8cdd2e667583e6a380a5e075ef259e560",
+  "source_version": "1.0.0",
+  "target_version": "1.1.0",
+  "builder_version": "1.7.1",
+  "initial_automated_inventory": {
+    "migration": {
+      "source_class": "L0",
+      "target_contract_version": 1,
+      "status": "manual_review"
+    },
+    "decisions": [
+      {
+        "area": "project_contract",
+        "action": "inventory",
+        "confidence": "manual_review",
+        "reason": "gpt-project.yaml is missing; canonical sources must be identified before migration."
+      }
+    ],
+    "warnings": [
+      "No gpt-project.yaml found. No automatic changes are allowed."
+    ],
+    "changes": {},
+    "opencode": {
+      "status": "blocked",
+      "reasons": [
+        "Missing gpt-project.yaml."
+      ],
+      "can_enable_automatically": false,
+      "required_actions": [
+        "Identify canonical project structure before enabling OpenCode."
+      ]
+    },
+    "plugin": {
+      "status": "blocked",
+      "reasons": [
+        "Missing gpt-project.yaml."
+      ],
+      "can_enable_automatically": false,
+      "required_actions": [
+        "Identify canonical project structure before enabling Plugin."
+      ]
+    },
+    "safe_copy": {
+      "source_type": "directory",
+      "source_unchanged": true,
+      "project_root": ".",
+      "destination": "/workspace/scratch/3e0bbe64a790/migrated"
+    },
+    "distribution_inventory": {
+      "detected_formats": [],
+      "classification": "unknown",
+      "evidence": [],
+      "knowledge_file_count": 5,
+      "reconstruction": "review_required",
+      "missing": [
+        "canonical project contract",
+        "authoritative project status"
+      ]
+    },
+    "dependency_inventory": {
+      "knowledge_files": [
+        "knowledge/agent-progress-template.md",
+        "knowledge/agent-review-checklist-template.md",
+        "knowledge/agents-md-template.md",
+        "knowledge/light-delivery-workflow-template.md",
+        "knowledge/reference-readme-template.md"
+      ],
+      "candidate_scripts": [
+        "scripts/build_distributions.py",
+        "scripts/validate_distributions.py",
+        "scripts/validate_execute_state_machine.py",
+        "scripts/validate_instruction_adherence.py"
+      ],
+      "integration_manifests": [],
+      "tools_verified": false,
+      "knowledge_completeness_verified": false,
+      "review_required": true,
+      "limitations": [
+        "Packaged files do not prove tool availability or permissions.",
+        "A distribution may omit original Knowledge and source dependencies."
+      ]
+    },
+    "reconstruction": {
+      "result": "review_required",
+      "reason": "No single supported instruction source"
+    },
+    "project_draft": {
+      "result": "not_created",
+      "reason": "No unambiguous recovered instruction"
+    },
+    "apply": {
+      "result": "blocked",
+      "reason": "No gpt-project.yaml; reconstruction requires review"
+    },
+    "engine_migration": {
+      "engine_required": "undetermined",
+      "engine_status": "blocked",
+      "plugin_repair_status": "source_contract_missing",
+      "runtime_parity_status": "unverified",
+      "release_ready": false,
+      "required_actions": [
+        "Recover and review canonical project contract before enabling Plugin or Engine."
+      ]
+    },
+    "generic_discovery": {
+      "schema_version": 1,
+      "status": "analysis_required",
+      "source_files": [
+        {
+          "path": ".github/workflows/build-distributions.yml",
+          "sha256": "9aadc045bf00274d0049b0d5a469594c4c72d167882731b3aaa384fc5c09a87d",
+          "size": 1946,
+          "candidate_roles": [
+            "configuration_candidate"
+          ]
+        },
+        {
+          "path": ".gitignore",
+          "sha256": "272ef3d03b02519c05729ebe965ffb8f36653ce390d4f99fd7f83e9cb902757f",
+          "size": 51,
+          "candidate_roles": []
+        },
+        {
+          "path": "README.md",
+          "sha256": "e61485b0e80241f619f213d396d5ecb4583aaa20e4d2159838ed8437c45e4fa4",
+          "size": 4297,
+          "candidate_roles": []
+        },
+        {
+          "path": "VERSION",
+          "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+          "size": 6,
+          "candidate_roles": []
+        },
+        {
+          "path": "conversation-starters.md",
+          "sha256": "ceccb0a0a5879ad6c1b7f2297e40b62ad31eac3729f1eef4e02c46d4e2d92ed7",
+          "size": 343,
+          "candidate_roles": []
+        },
+        {
+          "path": "evals/instruction-adherence/install-repair-source-scope-001.yaml",
+          "sha256": "3f295f533cb239403d49889e381f9f02c9f5b26617b0d756f21964676e362d22",
+          "size": 449,
+          "candidate_roles": [
+            "configuration_candidate"
+          ]
+        },
+        {
+          "path": "evals/instruction-adherence/mode-routing-001.yaml",
+          "sha256": "566ae0327de2a694e96787ef5dcf671b329bebee3ae8a7e6dad26485d1c30a53",
+          "size": 490,
+          "candidate_roles": [
+            "configuration_candidate"
+          ]
+        },
+        {
+          "path": "evals/instruction-adherence/one-step-only-001.yaml",
+          "sha256": "f41527c64fa5f39a4d61accdb51a6bf903c8c0d60fe42ce2205c34dc02bfb5eb",
+          "size": 510,
+          "candidate_roles": [
+            "configuration_candidate"
+          ]
+        },
+        {
+          "path": "evals/instruction-adherence/package-before-complete-001.yaml",
+          "sha256": "cb88ed861707b45cd63bade3085901e41f303f8665a50475320517b39e41e8cd",
+          "size": 483,
+          "candidate_roles": [
+            "configuration_candidate"
+          ]
+        },
+        {
+          "path": "evals/instruction-adherence/plan-progress-conflict-001.yaml",
+          "sha256": "12168f2680966a5b3e276d58f978a6ceb46d188715d7f31b325b7d5ca273454e",
+          "size": 483,
+          "candidate_roles": [
+            "configuration_candidate"
+          ]
+        },
+        {
+          "path": "evals/instruction-adherence/precedence-001.yaml",
+          "sha256": "3bf57b1eec395cf5f33c4c0ceb70d96b3280034d0a7ad6b653fc56bf058d44f4",
+          "size": 611,
+          "candidate_roles": [
+            "configuration_candidate"
+          ]
+        },
+        {
+          "path": "evals/instruction-adherence/verification-honesty-001.yaml",
+          "sha256": "fc59fa8e7c61b63fb075a964cef5bf29840a6c126982dbc9dd783b98462a5c81",
+          "size": 458,
+          "candidate_roles": [
+            "configuration_candidate"
+          ]
+        },
+        {
+          "path": "evals/instruction-adherence/zip-root-shape-001.yaml",
+          "sha256": "24024bc296da2b4c253d5aa5ba2e3a836d5078845054ee153da436e2ecbf43d9",
+          "size": 365,
+          "candidate_roles": [
+            "configuration_candidate"
+          ]
+        },
+        {
+          "path": "examples/example-user-prompts.md",
+          "sha256": "9c6c0a8708516e696a664fca3107b19297e4d5ef1005d8c3e57149e72a9f5ccb",
+          "size": 871,
+          "candidate_roles": []
+        },
+        {
+          "path": "gpt-instructions.md",
+          "sha256": "cc35d295d80d92bfb3a8ec870dee9a67b0c56306d302b1c5ec929a52c3c689c1",
+          "size": 7492,
+          "candidate_roles": []
+        },
+        {
+          "path": "knowledge/agent-progress-template.md",
+          "sha256": "377fe7fa98e8816a5a0a2512c5191d364462e778876937fe53c3f04f45324f04",
+          "size": 185,
+          "candidate_roles": [
+            "knowledge_candidate"
+          ]
+        },
+        {
+          "path": "knowledge/agent-review-checklist-template.md",
+          "sha256": "d583ca83bcdb96a2f27295db5ee3b43ed45c0bbc40b161933f7d3d23dcf46263",
+          "size": 860,
+          "candidate_roles": [
+            "knowledge_candidate"
+          ]
+        },
+        {
+          "path": "knowledge/agents-md-template.md",
+          "sha256": "777d39f0d826b2b56e7f121babcab1d48837b293bead53910c6ec68c1b657a85",
+          "size": 2491,
+          "candidate_roles": [
+            "knowledge_candidate"
+          ]
+        },
+        {
+          "path": "knowledge/light-delivery-workflow-template.md",
+          "sha256": "eb3b25f8ae2c98bd570f6d3c6b45ce550c0af002df7cde27badbd44cb28293f6",
+          "size": 909,
+          "candidate_roles": [
+            "knowledge_candidate"
+          ]
+        },
+        {
+          "path": "knowledge/reference-readme-template.md",
+          "sha256": "149eafa7dcd8e7338cf9a9ecc6d4365883c032a2c3ce6af886b17ecfbdb07b70",
+          "size": 447,
+          "candidate_roles": [
+            "knowledge_candidate"
+          ]
+        },
+        {
+          "path": "portable/START-HERE.md",
+          "sha256": "842ea0c05541f4bfba3cbdb588e164f7156b65d05e7071ebf832fc1f492c8fdd",
+          "size": 2332,
+          "candidate_roles": []
+        },
+        {
+          "path": "scripts/build_distributions.py",
+          "sha256": "a05b67e58d5d6e12ff38e002bc38307198d1fe42dbf1d907b94ac0711f7746f6",
+          "size": 3659,
+          "candidate_roles": [
+            "script_candidate"
+          ]
+        },
+        {
+          "path": "scripts/validate_distributions.py",
+          "sha256": "52dd568fa28fa14a977f0fb8fb69234d191c154f6b1a5f90c753be4014fa77e6",
+          "size": 3465,
+          "candidate_roles": [
+            "script_candidate"
+          ]
+        },
+        {
+          "path": "scripts/validate_execute_state_machine.py",
+          "sha256": "2462ce033ccde13a2eb20bb79e2408b69165085ac1fe22d74e90e4e0828a61cf",
+          "size": 96,
+          "candidate_roles": [
+            "script_candidate"
+          ]
+        },
+        {
+          "path": "scripts/validate_instruction_adherence.py",
+          "sha256": "d147950f0fd332e8c039cfb03b79690554dc56eff0247011cd4e3e62e8dd3fb9",
+          "size": 3627,
+          "candidate_roles": [
+            "script_candidate"
+          ]
+        }
+      ],
+      "candidates": {
+        "instruction_candidate": [],
+        "knowledge_candidate": [
+          "knowledge/agent-progress-template.md",
+          "knowledge/agent-review-checklist-template.md",
+          "knowledge/agents-md-template.md",
+          "knowledge/light-delivery-workflow-template.md",
+          "knowledge/reference-readme-template.md"
+        ],
+        "script_candidate": [
+          "scripts/build_distributions.py",
+          "scripts/validate_distributions.py",
+          "scripts/validate_execute_state_machine.py",
+          "scripts/validate_instruction_adherence.py"
+        ],
+        "configuration_candidate": [
+          ".github/workflows/build-distributions.yml",
+          "evals/instruction-adherence/install-repair-source-scope-001.yaml",
+          "evals/instruction-adherence/mode-routing-001.yaml",
+          "evals/instruction-adherence/one-step-only-001.yaml",
+          "evals/instruction-adherence/package-before-complete-001.yaml",
+          "evals/instruction-adherence/plan-progress-conflict-001.yaml",
+          "evals/instruction-adherence/precedence-001.yaml",
+          "evals/instruction-adherence/verification-honesty-001.yaml",
+          "evals/instruction-adherence/zip-root-shape-001.yaml"
+        ]
+      },
+      "analysis_contract": {
+        "purpose": "Classify project behavior, knowledge, dependencies and workflows based on evidence",
+        "evidence_rule": "Every proposed fact must cite a source_files.path and SHA-256",
+        "uncertainty_rule": "Mark unresolved source ambiguity for review; do not invent behavior",
+        "output": "platform-neutral reviewed project model before runtime configuration"
+      },
+      "release_ready": false,
+      "runtime_activated": false
+    },
+    "project_hygiene": {
+      "status": "review_required",
+      "missing_documents": [
+        "PROJECT.md",
+        "STATUS.md",
+        "docs/development-plan.md"
+      ],
+      "possible_stale_versions": [],
+      "ci_references_to_reconcile": [],
+      "legacy_validator_candidates": [],
+      "broken_document_links": [],
+      "open_development_checklist_items": [],
+      "open_migration_checklists": [],
+      "unresolved_status_claims": [],
+      "files_deleted": [],
+      "documentation_modified": false,
+      "required_actions": [
+        "Update README, PROJECT, STATUS, development plan and migration checklist together.",
+        "Compare legacy validator behavior with canonical checks before deleting any file.",
+        "Reconcile CI identifiers and actual validation evidence; do not claim host parity from ZIP builds.",
+        "Verify no documentation points at removed paths before release."
+      ]
+    },
+    "migration_steps": [
+      {
+        "id": "inventory",
+        "title": "Inventera källprojekt",
+        "status": "completed"
+      },
+      {
+        "id": "model",
+        "title": "Granska projektmodell och runtime-mappning",
+        "status": "review_required"
+      },
+      {
+        "id": "engine",
+        "title": "Bedöm och installera kanonisk byggmotor",
+        "status": "pending_or_blocked"
+      },
+      {
+        "id": "distributions",
+        "title": "Bygg och kontrollera aktiverade distributioner",
+        "status": "pending_or_blocked"
+      },
+      {
+        "id": "hygiene",
+        "title": "Uppdatera dokumentation och granska äldre filer",
+        "status": "review_required"
+      },
+      {
+        "id": "release",
+        "title": "Slutverifiera runtime och release",
+        "status": "pending"
+      }
+    ],
+    "next_step": {
+      "id": "model",
+      "title": "Granska projektmodell och runtime-mappning"
+    }
+  },
+  "reviewed_migration": {
+    "canonical_instruction": "gpt-instructions.md (original retained plus host-capability note)",
+    "knowledge": "five original templates byte-identical",
+    "skills": "one coherent Skill with explicit resource lists; mutually exclusive modes share the same repository state",
+    "engine_migration": {
+      "engine_required": false,
+      "reason": "All original Python files are build or development checks, not runtime scripts; file and ZIP operations rely on host capabilities.",
+      "builder_selftest": "PASS",
+      "project_engine_installed": false,
+      "runtime_parity_status": "unverified"
+    },
+    "changes": {
+      "conversation-starters.md": "moved to conversation-starters/starters.md without content change",
+      "portable/START-HERE.md": "moved to templates/START-HERE.chat.md.tpl with updated version text; preserved mode/root-shape contract",
+      "scripts/build_distributions.py": "replaced by canonical engine",
+      "scripts/validate_distributions.py": "replaced by canonical validator; domain checks covered by original adherence validator and projected behavior regression",
+      "scripts/validate_instruction_adherence.py": "retained all tests; updated bootstrap source path",
+      "scripts/validate_execute_state_machine.py": "unchanged",
+      "README.md": "rewritten for six targets; legacy Custom GPT retired",
+      "CI": "updated for six distributions and checksums"
+    },
+    "validation": {
+      "code": "original 8 eval contract cases pass; all six archive behavior and template projections pass",
+      "lint": "0 errors, 1 warning: intentional delivery-plan placeholder requirement",
+      "distribution": "canonical build, distribution validation and generated delivery guard pass",
+      "host": "not tested",
+      "github_ci": "not run"
+    },
+    "migration_steps": [
+      {
+        "id": "inventory",
+        "status": "completed"
+      },
+      {
+        "id": "model",
+        "status": "completed"
+      },
+      {
+        "id": "engine",
+        "status": "completed"
+      },
+      {
+        "id": "distributions",
+        "status": "completed"
+      },
+      {
+        "id": "hygiene",
+        "status": "completed"
+      },
+      {
+        "id": "release",
+        "status": "pending_host_acceptance_and_ci"
+      }
+    ],
+    "release_ready": false
+  }
+}

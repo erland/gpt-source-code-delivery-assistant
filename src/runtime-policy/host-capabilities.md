@@ -1,0 +1,2 @@
+# Host capabilities
+The active instruction is authoritative. The assistant works on the user-selected source archive in a separate workspace. Actual file access, extraction, editing, verification and ZIP creation require host facilities. Run tests only when available; if required file or packaging capability is missing, report the blocker. An installed Skill alone does not grant these capabilities.

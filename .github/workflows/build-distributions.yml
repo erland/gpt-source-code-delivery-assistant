@@ -11,6 +11,9 @@ on:
 permissions:
   contents: write
 
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,9 +25,12 @@ jobs:
       - name: Resolve version
         id: version
         shell: bash
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
-          if [[ "${{ github.event_name }}" == "release" ]]; then
-            tag='${{ github.event.release.tag_name }}'
+          if [[ "$EVENT_NAME" == "release" ]]; then
+            tag="$RELEASE_TAG"
             if [[ ! "$tag" =~ ^v([0-9]+)\.([0-9]+)\.([0-9]+)([-+][0-9A-Za-z.-]+)?$ ]]; then
               echo "Invalid release tag: $tag" >&2
               exit 1
@@ -38,20 +44,36 @@ jobs:
             fi
             echo "version=$version" >> "$GITHUB_OUTPUT"
           fi
+      - name: Install build dependencies
+        run: python -m pip install PyYAML jsonschema
+      - name: Canonical lint
+        run: python scripts/lint_gpt_project.py --project-root .
       - name: Validate instruction adherence
         run: python3 scripts/validate_instruction_adherence.py
       - name: Build distributions
-        run: python3 scripts/build_distributions.py --version '${{ steps.version.outputs.version }}'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: python3 scripts/build_distributions.py --project-root . --version "$VERSION"
       - name: Validate distributions
-        run: python3 scripts/validate_distributions.py --version '${{ steps.version.outputs.version }}'
+        run: python3 scripts/validate_distributions.py --project-root .
+      - name: Validate delivery and projected behavior
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          python scripts/validate_generated_delivery.py --project-root . --require-current-targets --project-zip "dist/source-code-delivery-assistant-project-$VERSION.zip" --dist-dir dist --version "$VERSION"
+          python scripts/validate_projected_behavior.py --version "$VERSION"
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
         with:
           name: source-code-delivery-assistant-v${{ steps.version.outputs.version }}
-          path: dist/*.zip
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS.txt
+            dist/DELIVERY-MANIFEST.json
           retention-days: 30
       - name: Attach assets to GitHub Release
         if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload '${{ github.event.release.tag_name }}' dist/*.zip --clobber
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$RELEASE_TAG" dist/*.zip dist/SHA256SUMS.txt dist/DELIVERY-MANIFEST.json --clobber
