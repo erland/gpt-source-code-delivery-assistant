@@ -1,0 +1,301 @@
+schema_version: 1
+project:
+  id: source-code-delivery-assistant
+  name: Source Code Delivery Assistant
+  language: en
+  description: Adds, repairs, and executes a lightweight AGENTS.md-based delivery
+    workflow for source-code ZIP files.
+development:
+  plan: docs/development-plan.md
+  status: project-status.yaml
+  human_readable_status: STATUS.md
+  project_documentation:
+  - PROJECT.md
+structure:
+  instructions:
+    path: gpt-instructions.md
+    required: true
+  conversation_starters:
+    path: conversation-starters
+    required: true
+  runtime_policy:
+    path: src/runtime-policy
+    required: false
+  knowledge:
+    path: knowledge
+    required: true
+  schemas:
+    path: schemas
+    required: false
+  templates:
+    path: templates
+    required: false
+  scripts:
+    path: scripts
+    required: false
+  evals:
+    path: evals
+    required: false
+instructions:
+  canonical: gpt-instructions.md
+  single_source_of_truth: true
+  distribution_specific_instructions_are_generated: true
+model_robustness:
+  level: stateful
+  design_target: simpler_and_stronger_llms
+  separate_model_instructions: false
+knowledge_architecture:
+  canonical_root: knowledge
+runtime:
+  primary: none
+  chat_zip:
+    enabled: true
+    bundle_distribution_engine: false
+    role: peer_distribution
+    allow_richer_runtime_than_custom_gpt: true
+    entrypoint: START-HERE.md
+    start_here_template: templates/START-HERE.chat.md.tpl
+    layout:
+      assistant: assistant
+      knowledge: knowledge
+      schemas: schemas
+      scripts: scripts
+      templates: templates
+      runtime: runtime
+    exclude:
+    - docs/**
+    - tests/**
+    - evals/**
+    - research/**
+    - .github/**
+    - .git/**
+    - build/**
+    - dist/**
+    - project-status.yaml
+    - PROJECT.md
+    - STATUS.md
+    manifest:
+      required: true
+      checksums: true
+    deterministic_build: true
+    omit_empty_runtime_directories: true
+  claude:
+    enabled: true
+    role: peer_distribution
+    mode: claude_project
+    project:
+      instructions: project/instructions.md
+      knowledge: project/knowledge
+      runtime_contract: project/runtime-contract.json
+    templates:
+      readme: templates/README.claude.md.tpl
+    validation:
+      require_instructions: true
+      require_runtime_contract: true
+  opencode:
+    enabled: true
+    role: peer_distribution
+    mode: opencode_workspace
+    layout:
+      instructions: AGENTS.md
+      config: opencode.json
+      tools: .opencode/tools
+      runtime_scripts: scripts
+      runtime_contract: .opencode/runtime-contract.json
+      knowledge: knowledge
+    templates:
+      readme: templates/README.opencode.md.tpl
+    skills:
+      enabled: true
+      directory: .opencode/skills
+    validation:
+      require_agents_md: true
+      require_runtime_contract: true
+  plugin:
+    enabled: true
+    role: peer_distribution
+    mode: openai_plugin
+    layout:
+      manifest_file: plugin.json
+      skills: skills
+      references: references
+      assets: assets
+      scripts: scripts
+    templates:
+      readme: templates/README.plugin.md.tpl
+    validation:
+      require_manifest: true
+      require_skill: true
+      require_skill_frontmatter: true
+  claude_plugin:
+    enabled: true
+    role: peer_distribution
+    mode: claude_plugin
+    templates:
+      readme: templates/README.claude-plugin.md.tpl
+  custom_gpt:
+    enabled: false
+skills:
+  contract_version: 1
+  schema: schemas/skill-contract.schema.json
+  mode: explicit
+  definitions:
+  - id: source-code-delivery-assistant
+    name: source-code-delivery-assistant
+    description: Install, repair, or execute the next step of an AGENTS.md delivery
+      workflow while preserving the original repository and ZIP root shape.
+    references:
+    - knowledge/agent-progress-template.md
+    - knowledge/agent-review-checklist-template.md
+    - knowledge/agents-md-template.md
+    - knowledge/light-delivery-workflow-template.md
+    - knowledge/reference-readme-template.md
+    scripts: []
+    assets: []
+capabilities:
+  contract_version: 1
+  schema: schemas/capability-contract.schema.json
+  recommendation_mode: explicit
+  requirements:
+    filesystem:
+      read: required
+      write: required
+    code_execution:
+      level: required
+      reason: Inspect, edit, verify and repackage a source ZIP using host facilities.
+    shell:
+      level: recommended
+    web:
+      level: optional
+    persistent_state:
+      level: required
+    image_generation:
+      level: not_required
+    external_tools:
+      level: optional
+artifacts:
+  contract_version: 1
+  schema: schemas/artifact-contract.schema.json
+  outputs:
+    project_package:
+      kind: package
+      format: zip
+      requirement: required
+      persistence: persistent
+      description: Updated user repository preserving archive root shape.
+    runtime_package:
+      kind: distribution
+      format: zip
+      requirement: required
+      persistence: persistent
+      multiplicity: many
+    verification_report:
+      kind: report
+      format: markdown
+      requirement: required
+      persistence: persistent
+tools:
+  contract_version: 1
+  schema: schemas/tool-contract.schema.json
+  tools: []
+engine:
+  enabled: false
+build:
+  build_project_zip: true
+  build_chat_zip: true
+  build_claude_project_zip: true
+  build_claude_skills_zip: true
+  build_claude_plugin_zip: true
+  build_opencode_zip: true
+  build_plugin_zip: true
+  build_custom_gpt_zip: false
+build_system:
+  runtime_target_contract: 2
+  build_script: scripts/build_distributions.py
+  validation_script: scripts/validate_distributions.py
+  targets:
+  - project
+  - chat
+  - plugin
+  - claude_project
+  - claude_skills
+  - claude_plugin
+  - opencode
+  runtime_targets:
+    chat:
+      builder: chat
+      runtime_key: chat_zip
+      runtime_id: chatgpt_chat
+      artifact_type: chat_zip
+      filename_pattern: <project-id>-chat-<version>.zip
+    plugin:
+      builder: plugin
+      runtime_key: plugin
+      runtime_id: openai_plugin
+      artifact_type: plugin_zip
+      filename_pattern: <project-id>-plugin-<version>.zip
+    claude_project:
+      builder: claude
+      runtime_key: claude
+      runtime_id: claude_project
+      artifact_type: claude_project_zip
+      filename_pattern: <project-id>-claude-project-<version>.zip
+    claude_skills:
+      builder: claude_skills
+      runtime_key: claude
+      runtime_id: claude_skills
+      artifact_type: claude_skills_zip
+      filename_pattern: <project-id>-claude-skills-<version>.zip
+    claude_plugin:
+      builder: claude_plugin
+      runtime_key: claude_plugin
+      runtime_id: claude_plugin
+      artifact_type: claude_plugin_zip
+      filename_pattern: <project-id>-claude-plugin-<version>.zip
+    opencode:
+      builder: opencode
+      runtime_key: opencode
+      runtime_id: opencode
+      artifact_type: opencode_zip
+      filename_pattern: <project-id>-opencode-<version>.zip
+  project_zip_excludes:
+  - build/**
+  - dist/**
+  - .git/**
+  - '**/__pycache__/**'
+  - '**/.pytest_cache/**'
+ci:
+  enabled: true
+  workflow: .github/workflows/build-distributions.yml
+release:
+  github:
+    enabled: true
+    workflow: .github/workflows/build-distributions.yml
+    version_source: github_release_tag
+runtime_parity:
+  registered_runtimes:
+  - chatgpt_chat
+  - openai_plugin
+  - claude_project
+  - claude_skills
+  - claude_plugin
+  - opencode
+workspace_state:
+  contract_version: 1
+  schema: schemas/workspace-state-contract.schema.json
+  workspace:
+    requirement: required
+    persistence: required
+    portable: true
+    separate_from_assistant: true
+    artifact: project_package
+    description: The uploaded repository ZIP, not the assistant distribution.
+  state:
+    requirement: required
+    persistence: required
+    authority: workspace_file
+    format: markdown
+    path: docs/agent-progress.md
+    conversation_fallback: false
+    description: In the target repository, read AGENTS.md and referenced plan/progress;
+      this is the default progress path.

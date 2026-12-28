@@ -1,0 +1,14 @@
+schema_version: 1
+project_id: source-code-delivery-assistant
+version: 1.1.0
+delivery:
+  mode: github
+build_engine_version: 1.7.1
+status: migration_candidate
+release_ready: false
+runtime_parity: unverified
+next_step:
+  id: host-acceptance
+  title: Run native host acceptance and GitHub CI before release
+blocking_issues:
+  - Native runtime acceptance and GitHub Actions not run

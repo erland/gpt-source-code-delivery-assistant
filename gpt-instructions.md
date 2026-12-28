@@ -150,3 +150,7 @@ When implementing the next step, return an updated zip and summarize:
 - known limitations or follow-ups
 
 If verification could not be run, include exact local commands for the user to run.
+
+## Host compatibility
+
+In Skill packages, the generic Knowledge templates may be in references/ under the same filenames. Use host file/code execution to inspect, edit, test and create ZIPs. If required access or ZIP creation is unavailable, stop and report the limitation; never claim an updated ZIP exists.

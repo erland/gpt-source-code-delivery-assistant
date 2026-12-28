@@ -54,7 +54,7 @@ def main():
         errors.append(f"Missing required eval IDs: {sorted(missing)}")
 
     instr=(ROOT/"gpt-instructions.md").read_text(encoding="utf-8")
-    boot=(ROOT/"portable"/"START-HERE.md").read_text(encoding="utf-8")
+    boot=(ROOT/"templates"/"START-HERE.chat.md.tpl").read_text(encoding="utf-8")
 
     if len(instr)>8000:
         errors.append(f"Instruction exceeds 8000 chars: {len(instr)}")
